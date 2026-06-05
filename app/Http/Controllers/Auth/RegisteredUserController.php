@@ -53,6 +53,7 @@
                     'required',
                     'confirmed',
                     Rules\Password::defaults(),
+
                 ]
                 ]);
 
