@@ -12,8 +12,32 @@
         <!-- Email Address -->
         <div class="mt-4">
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+
+            <x-text-input 
+                id="email"
+                class="block mt-1 w-full"
+                type="email"
+                name="email"
+                :value="old('email')"
+                required
+                autocomplete="username"
+            />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        </div>
+
+        <div class="mt-4">
+        <x-input-label for="nomor_induk" :value="'Nomor Induk'" />
+
+            <x-text-input
+                id="nomor_induk"
+                class="block mt-1 w-full"
+                type="text"
+                name="nomor_induk"
+                :value="old('nomor_induk')"
+                required
+            />
+
+        <x-input-error :messages="$errors->get('nomor_induk')" class="mt-2" />
         </div>
 
         <!-- Password -->
