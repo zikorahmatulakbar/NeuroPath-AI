@@ -1,4 +1,4 @@
-    <?php
+<?php
 
     namespace App\Http\Controllers\Auth;
 
@@ -45,7 +45,8 @@
                     'email',
                     'max:45',
                     'lowercase',
-                    'unique:users,email'],
+                    'unique:users,email'
+                    ],
 
 
                 'password' => [
@@ -59,7 +60,7 @@
                 'name' => $request->name,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
-                'role' => 'siswa'
+                'role' => 'siswa',
                 'nomor_induk' => $request->nomor_induk,
             ]);
 
@@ -70,3 +71,6 @@
             return redirect(route('dashboard', absolute: false));
         }
     }
+
+
+
