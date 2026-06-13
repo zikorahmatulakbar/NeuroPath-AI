@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Daftarkan variant 'dark' agar membaca atribut data-theme="dark" */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* ──────────────────────────────────────
    NeuroPath AI — Design System Tokens
    TailwindCSS v4 @theme
