@@ -16,6 +16,7 @@ use Illuminate\Notifications\Notifiable;
                 'nomor_induk',
                 'email',
                 'password',
+                'school',
                 'role'
             ])]
 

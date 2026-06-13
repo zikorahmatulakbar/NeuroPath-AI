@@ -49,6 +49,13 @@
                     ],
 
 
+                'school' => [
+                    'required',
+                    'string',
+                    'max:255',
+                ],
+
+
                 'password' => [
                     'required',
                     'confirmed',
@@ -63,6 +70,7 @@
                 'password' => Hash::make($request->password),
                 'role' => 'siswa',
                 'nomor_induk' => $request->nomor_induk,
+                'school' => $request->school,
             ]);
 
             event(new Registered($user));

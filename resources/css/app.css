@@ -1,1 +1,233 @@
 @import "tailwindcss";
+
+/* ──────────────────────────────────────
+   NeuroPath AI — Design System Tokens
+   TailwindCSS v4 @theme
+────────────────────────────────────── */
+@theme {
+    --color-navy-950: #05080f;
+    --color-navy-900: #0a0f1e;
+    --color-navy-800: #0d1424;
+    --color-navy-700: #111827;
+    --color-navy-600: #1a2235;
+    --color-navy-500: #1e2a40;
+    --color-navy-400: #2a3a55;
+    --color-navy-300: #3a4f6e;
+
+    --color-accent-400: #60a5fa;
+    --color-accent-500: #3b82f6;
+    --color-accent-600: #2563eb;
+    --color-accent-700: #1d4ed8;
+
+    --color-surface: #1a2235;
+    --color-panel: #111827;
+    --color-border: #1e3a5f30;
+    --color-border-soft: #2a3a5520;
+
+    --font-sans: 'Inter', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ──────────────────────────────────────
+   Base Styles
+────────────────────────────────────── */
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body.admin-body {
+        background-color: #0a0f1e;
+        color: #f1f5f9;
+    }
+
+    ::selection {
+        background-color: #3b82f620;
+        color: #60a5fa;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #0a0f1e;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #1e3a5f;
+        border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #3b82f6;
+    }
+}
+
+/* ──────────────────────────────────────
+   Component Utilities
+────────────────────────────────────── */
+@layer components {
+
+    /* Glass panel card */
+    .np-card {
+        background-color: #111827;
+        border: 1px solid #1e3a5f30;
+        border-radius: 0.75rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .np-card:hover {
+        border-color: #3b82f620;
+    }
+
+    /* Sidebar item */
+    .sidebar-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.625rem 0.875rem;
+        border-radius: 0.625rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #94a3b8;
+        transition: background-color 0.15s ease, color 0.15s ease;
+        cursor: pointer;
+        text-decoration: none;
+    }
+    .sidebar-item:hover {
+        background-color: #1a2235;
+        color: #f1f5f9;
+    }
+    .sidebar-item.active {
+        background-color: #1e3a5f40;
+        color: #60a5fa;
+        border: 1px solid #3b82f620;
+    }
+
+    /* Primary button */
+    .np-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background-color: #3b82f6;
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.875rem;
+        padding: 0.625rem 1.25rem;
+        border-radius: 0.625rem;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+        text-decoration: none;
+    }
+    .np-btn-primary:hover {
+        background-color: #2563eb;
+        box-shadow: 0 0 20px #3b82f630;
+        transform: translateY(-1px);
+    }
+    .np-btn-primary:active {
+        transform: translateY(0);
+    }
+
+    /* Ghost button */
+    .np-btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background-color: transparent;
+        color: #94a3b8;
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 0.5rem 0.875rem;
+        border-radius: 0.625rem;
+        border: 1px solid #1e3a5f40;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        text-decoration: none;
+    }
+    .np-btn-ghost:hover {
+        background-color: #1a2235;
+        color: #f1f5f9;
+        border-color: #3b82f640;
+    }
+
+    /* Input field */
+    .np-input {
+        width: 100%;
+        background-color: #1a2235;
+        border: 1px solid #1e3a5f50;
+        border-radius: 0.625rem;
+        padding: 0.75rem 1rem;
+        color: #f1f5f9;
+        font-size: 0.875rem;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .np-input::placeholder {
+        color: #475569;
+    }
+    .np-input:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px #3b82f615;
+    }
+
+    /* Role badges */
+    .badge-siswa {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background-color: #1e40af20;
+        color: #60a5fa;
+        border: 1px solid #3b82f630;
+    }
+    .badge-guru {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background-color: #065f4620;
+        color: #34d399;
+        border: 1px solid #34d39930;
+    }
+    .badge-admin {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        background-color: #78350f20;
+        color: #fbbf24;
+        border: 1px solid #fbbf2430;
+    }
+
+    /* Table row */
+    .np-table-row {
+        border-bottom: 1px solid #1e3a5f20;
+        transition: background-color 0.12s ease;
+    }
+    .np-table-row:hover {
+        background-color: #1a223540;
+    }
+    .np-table-row:last-child {
+        border-bottom: none;
+    }
+
+    /* Stat card glow on hover */
+    .stat-card:hover {
+        box-shadow: 0 0 30px #3b82f610;
+    }
+
+    /* Glow accent */
+    .glow-accent {
+        box-shadow: 0 0 20px #3b82f630;
+    }
+}

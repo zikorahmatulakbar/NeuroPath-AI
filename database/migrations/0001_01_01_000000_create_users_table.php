@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('nomor_induk')->unique();
             $table->string('email')->unique();
+            $table->string('school');
             $table->enum('role', ['admin', 'guru', 'siswa'])->default('siswa');
 
 

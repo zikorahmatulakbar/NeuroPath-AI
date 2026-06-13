@@ -25,6 +25,7 @@
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
+        <!-- nomor induk -->
         <div class="mt-4">
         <x-input-label for="nomor_induk" :value="'Nomor Induk'" />
 
@@ -38,6 +39,22 @@
             />
 
         <x-input-error :messages="$errors->get('nomor_induk')" class="mt-2" />
+        </div>
+
+        <!-- sekolah -->
+        <div class="mt-4">
+            <x-input-label for="school" :value="'Sekolah'" />
+
+            <x-text-input
+                id="school"
+                class="block mt-1 w-full"
+                type="text"
+                name="school"
+                :value="old('school')"
+                required
+            />
+
+            <x-input-error :messages="$errors->get('school')" class="mt-2" />
         </div>
 
         <!-- Password -->
